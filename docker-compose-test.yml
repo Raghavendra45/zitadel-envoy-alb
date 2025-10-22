@@ -1,0 +1,36 @@
+services:
+  go-service:
+    build: .
+    container_name: go-service
+    ports:
+      - "8080:8080"
+    networks:
+      - envoy-network
+
+  health-check:
+    build:
+      context: .
+      dockerfile: Dockerfile.health
+    container_name: health-check
+    ports:
+      - "8082:8082"
+    networks:
+      - envoy-network
+
+  envoy:
+    image: envoyproxy/envoy:v1.32.0
+    container_name: envoy
+    volumes:
+      - ./envoy-simple.yaml:/etc/envoy/envoy.yaml:ro
+    ports:
+      - "8081:8081"
+      - "9901:9901"
+    depends_on:
+      - go-service
+      - health-check
+    networks:
+      - envoy-network
+
+networks:
+  envoy-network:
+    driver: bridge
