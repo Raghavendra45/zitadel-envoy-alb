@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  go-service:
+    build: .
+    container_name: go_service
+    ports:
+      - "8080:8080"
+
+  envoy:
+    image: envoyproxy/envoy:v1.31-latest
+    container_name: envoy
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml
+    ports:
+      - "8081:8081"
+      - "9901:9901"

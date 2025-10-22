@@ -1,0 +1,9 @@
+FROM golang:1.22-alpine
+
+WORKDIR /app
+COPY health-check.go .
+
+RUN go build -o health-check health-check.go
+
+EXPOSE 8082
+CMD ["./health-check"]
