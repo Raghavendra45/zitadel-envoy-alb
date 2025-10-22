@@ -1,0 +1,25 @@
+services:
+  go-service:
+    build: .
+    container_name: go-service
+    ports:
+      - "8080:8080"
+    networks:
+      - envoy-network
+
+  envoy:
+    image: envoyproxy/envoy:v1.32.0
+    container_name: envoy
+    volumes:
+      - ./envoy-minimal.yaml:/etc/envoy/envoy.yaml:ro
+    ports:
+      - "8081:8081"
+      - "9901:9901"
+    depends_on:
+      - go-service
+    networks:
+      - envoy-network
+
+networks:
+  envoy-network:
+    driver: bridge

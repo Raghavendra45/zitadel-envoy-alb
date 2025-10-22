@@ -1,0 +1,10 @@
+FROM golang:1.22-alpine
+
+WORKDIR /app
+COPY health-check-simple.go .
+
+RUN go build -o health-check health-check-simple.go
+
+EXPOSE 8082
+ENV PORT=8082
+CMD ["./health-check"]
